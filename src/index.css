@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand-50 font-sans text-charcoal antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-charcoal text-sand-100;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-sand-300/70;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-charcoal-600;
+  }
+
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 lg:px-8;
+  }
+
+  /* Glassmorphism surface */
+  .glass {
+    @apply border border-white/40 bg-white/60 shadow-glass backdrop-blur-xl;
+  }
+  .dark .glass {
+    @apply border-white/10 bg-charcoal-800/60;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+           transition-all duration-300 ease-smooth focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-clay focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-clay text-sand-50 shadow-soft hover:bg-clay-600 hover:shadow-soft-lg;
+  }
+  .btn-dark {
+    @apply bg-charcoal text-sand-50 hover:bg-charcoal-700;
+  }
+  .dark .btn-dark {
+    @apply bg-sand-100 text-charcoal hover:bg-white;
+  }
+  .btn-outline {
+    @apply border border-charcoal/20 text-charcoal hover:border-clay hover:text-clay;
+  }
+  .dark .btn-outline {
+    @apply border-sand-100/25 text-sand-100 hover:border-clay-400 hover:text-clay-400;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.25em] text-clay;
+  }
+
+  /* Animated gradient text */
+  .shimmer-text {
+    @apply bg-gradient-to-r from-clay via-clay-400 to-clay bg-[length:200%_auto] bg-clip-text text-transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-sand-200/70 bg-white shadow-soft transition-colors;
+  }
+  .dark .card-surface {
+    @apply border-charcoal-600/60 bg-charcoal-800;
+  }
+}
